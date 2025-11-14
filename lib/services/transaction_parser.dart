@@ -70,12 +70,17 @@ class TransactionParser {
   }
 
   double? _extractAmount(String message) {
-    // Common patterns for amount in Indian banking SMS
-    // Rs.1,234.56, Rs 1234.56, INR 1234.56, 1234.56, etc.
+    // Common patterns for amount in Indian and UAE banking SMS
+    // Rs.1,234.56, Rs 1234.56, INR 1234.56, AED 1234.56, 1234.56, etc.
     final patterns = [
+      // INR patterns
       RegExp(r'(?:RS\.?|INR\.?|₹)\s*(\d+(?:,\d+)*(?:\.\d+)?)', caseSensitive: false),
-      RegExp(r'(?:AMOUNT|AMT)(?:\s+OF)?:?\s*(?:RS\.?|INR\.?|₹)?\s*(\d+(?:,\d+)*(?:\.\d+)?)', caseSensitive: false),
-      RegExp(r'(\d+(?:,\d+)*(?:\.\d+)?)\s*(?:RS\.?|INR\.?|₹)', caseSensitive: false),
+      // AED patterns
+      RegExp(r'(?:AED\.?|DHS\.?)\s*(\d+(?:,\d+)*(?:\.\d+)?)', caseSensitive: false),
+      // Amount with currency keyword
+      RegExp(r'(?:AMOUNT|AMT)(?:\s+OF)?:?\s*(?:RS\.?|INR\.?|₹|AED\.?|DHS\.?)?\s*(\d+(?:,\d+)*(?:\.\d+)?)', caseSensitive: false),
+      // Currency after amount
+      RegExp(r'(\d+(?:,\d+)*(?:\.\d+)?)\s*(?:RS\.?|INR\.?|₹|AED\.?|DHS\.?)', caseSensitive: false),
     ];
 
     for (var pattern in patterns) {
@@ -172,6 +177,11 @@ class TransactionParser {
       'MALL',
       'STORE',
       'RETAIL',
+      // UAE
+      'NOON',
+      'CARREFOUR',
+      'LULU',
+      'SHARAF DG',
     ])) {
       return 'Shopping';
     }
@@ -189,6 +199,13 @@ class TransactionParser {
       'BUS',
       'RAILWAY',
       'TRAIN',
+      // UAE
+      'CAREEM',
+      'RTA',
+      'SALIK',
+      'EMARAT',
+      'ENOC',
+      'ADNOC',
     ])) {
       return 'Transportation';
     }
@@ -204,6 +221,12 @@ class TransactionParser {
       'RECHARGE',
       'BILL PAYMENT',
       'UTILITY',
+      // UAE
+      'DEWA',
+      'SEWA',
+      'FEWA',
+      'ETISALAT',
+      'DU',
     ])) {
       return 'Bills & Utilities';
     }
@@ -244,6 +267,10 @@ class TransactionParser {
       'GROCERY',
       'SUPERMARKET',
       'DMART',
+      // UAE
+      'INSTASHOP',
+      'ELGROCER',
+      'KIBSONS',
     ])) {
       return 'Groceries';
     }

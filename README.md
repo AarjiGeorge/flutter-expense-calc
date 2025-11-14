@@ -150,27 +150,36 @@ The app includes a smart SMS parser that:
 - **Credits**: Keywords like "credited", "received", "deposit", "refund"
 
 ### Extracts Amount
-- Handles multiple formats: Rs.1,234.56, INR 1234, ₹1234
+- Handles multiple formats: Rs.1,234.56, INR 1234, ₹1234, AED 1234, DHS 1234
+- Supports both Indian (INR/Rs/₹) and UAE (AED/DHS) currencies
 - Parses common banking SMS patterns
 
 ### Auto-categorizes Transactions
 Based on merchant names and keywords:
 - **Food & Dining**: Swiggy, Zomato, restaurants
-- **Shopping**: Amazon, Flipkart, Myntra
-- **Transportation**: Uber, Ola, fuel stations
-- **Bills & Utilities**: Electricity, internet, mobile recharge
+- **Shopping**: Amazon, Flipkart, Myntra, Noon, Carrefour, Lulu
+- **Transportation**: Uber, Ola, Careem, ADNOC, ENOC, Salik, RTA
+- **Bills & Utilities**: Electricity, internet, mobile, DEWA, SEWA, Etisalat, DU
 - **Entertainment**: Netflix, Prime, Spotify
 - **Healthcare**: Pharmacies, hospitals
-- **Groceries**: BigBasket, DMart
+- **Groceries**: BigBasket, DMart, InstaShop
 - And more...
 
 ## Supported Banks
 
-The app recognizes SMS from most major Indian banks and payment services:
-- All major banks (HDFC, ICICI, SBI, Axis, Kotak, etc.)
+The app recognizes SMS from major banks and payment services in India and UAE:
+
+### Indian Banks
+- All major banks (HDFC, ICICI, SBI, Axis, Kotak, PNB, BOB, Canara, etc.)
 - Payment apps (Paytm, GPay, PhonePe, Amazon Pay)
 - Card networks (Visa, Mastercard)
 - UPI transactions
+
+### UAE Banks
+- **Mashreq Bank** (Mashreq, MashreqBank)
+- **Emirates NBD** (NBD, ENBDBANK, Emirates)
+- **RAK Bank** (RAK, RAKBANK, RAKBK)
+- Card networks (Visa, Mastercard)
 
 ## Project Structure
 

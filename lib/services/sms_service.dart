@@ -51,7 +51,7 @@ class SmsService {
   }
 
   bool _isBankMessage(String address) {
-    // Common bank sender patterns
+    // Common bank sender patterns (Indian and UAE banks)
     final bankPatterns = [
       'BANK',
       'PAYTM',
@@ -64,6 +64,7 @@ class SmsService {
       'CREDIT',
       'DEBIT',
       'ATM',
+      // Indian Banks
       'HDFC',
       'ICICI',
       'SBI',
@@ -72,6 +73,15 @@ class SmsService {
       'PNB',
       'BOB',
       'CANARA',
+      // UAE Banks
+      'MASHREQ',
+      'MASHREQBANK',
+      'NBD',
+      'EMIRATES',
+      'ENBDBANK',
+      'RAK',
+      'RAKBANK',
+      'RAKBK',
     ];
 
     final upperAddress = address.toUpperCase();
